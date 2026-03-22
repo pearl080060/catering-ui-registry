@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "my-catering-ui",
+  "homepage": "https://你的域名.vercel.app",
+  "items": [
+    {
+      "name": "catering-theme-tokens",
+      "title": "餐饮品牌样式规范",
+      "type": "registry:style",
+      "files": ["r/style.json"] 
+    },
+    {
+      "name": "catering-sidebar",
+      "title": "侧边导航栏",
+      "type": "registry:component",
+      "files": ["r/component/catering-sidebar.json"]
+    },
+    {
+      "name": "catering-filter-group",
+      "title": "筛选按钮组",
+      "type": "registry:component",
+      "files": ["r/component/catering-filter-group.json"]
+    },
+    {
+      "name": "catering-product-card",
+      "title": "菜品卡片",
+      "type": "registry:component",
+      "files": ["r/component/catering-product-card.json"]
+    },
+    {
+      "name": "catering-table-card",
+      "title": "桌台卡片",
+      "type": "registry:component",
+      "files": ["r/component/catering-table-card.json"]
+    }
+  ]
+}

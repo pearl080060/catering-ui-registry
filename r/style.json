@@ -1,0 +1,72 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "catering-theme-tokens",
+  "type": "registry:style",
+  "meta": {
+    "description": "Catering SaaS theme tokens based on tokens.css"
+  },
+  "payload": {
+    "classNames": {
+      "body": "bg-gray-50 text-slate-900 font-sans"
+    },
+    "cssVars": {
+      "light": {
+        "primary": "30 98% 50%",
+        "primary-hex": "#fe5d02",
+        "primary-hover": "#ff7a2d",
+        "primary-active": "#cc4c02",
+        "brand-subtle": "#ffe5d6",
+        "brand-light": "#ffc9aa",
+        "success": "#52c41a",
+        "warning": "#faad14",
+        "error": "#ff4d4f",
+        "info": "#fe5d02",
+        "text-primary": "#262626",
+        "text-secondary": "#595959",
+        "bg-page": "#fafafa",
+        "bg-card": "#ffffff",
+        "bg-surface": "#f2f2f5",
+        "bg-light": "#f5f5f5"
+      }
+    },
+    "tailwind": {
+      "config": {
+        "theme": {
+          "extend": {
+            "colors": {
+              "primary": "var(--color-primary)",
+              "catering-orange": {
+                "1": "#ffe5d6",
+                "3": "#ffae7f",
+                "5": "#ff7a2d",
+                "7": "#cc4c02"
+              }
+            },
+            "borderRadius": {
+              "xs": "2px",
+              "sm": "4px",
+              "md": "8px",
+              "lg": "12px",
+              "xl": "16px",
+              "round": "9999px"
+            },
+            "fontSize": {
+              "xs": "12px",
+              "sm": "14px",
+              "md": "16px",
+              "lg": "18px",
+              "xl": "20px",
+              "2xl": "24px",
+              "3xl": "30px",
+              "4xl": "36px"
+            },
+            "fontFamily": {
+              "sans": ["DiDi Sans Pro", "-apple-system", "sans-serif"],
+              "mono": ["DIN Alternate", "Roboto Mono", "monospace"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

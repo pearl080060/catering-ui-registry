@@ -1,0 +1,15 @@
+{
+    "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+    "name": "catering-sidebar",
+    "type": "registry:component",
+    "title": "餐饮后台侧边导航栏",
+    "description": "宽度 64px 的精简侧边栏，支持顶部分类和底部设置项，兼容 Pebble 图标。选中项背景为品牌橙色。",
+    "dependencies": ["@pebble/ui-pro", "lucide-vue-next"],
+    "files": [
+      {
+        "path": "components/SidebarNav.vue",
+        "content": "<template>\n  <aside class=\"sidebar\">\n    <nav class=\"sidebar__menu sidebar__menu--top\">\n      <div\n        v-for=\"item in topItems\"\n        :key=\"item.key\"\n        class=\"sidebar__nav-item\"\n        :class=\"{ 'sidebar__nav-item--active': activeKey === item.key }\"\n        @click=\"$emit('select', item.key)\"\n      >\n        <div class=\"sidebar__icon-wrapper\">\n          <PbIcon\n            v-if=\"item.pebbleName\"\n            :name=\"item.pebbleName\"\n            class=\"sidebar__icon sidebar__icon--pebble\"\n          />\n          <component\n            v-else\n            :is=\"item.icon\"\n            :size=\"24\"\n            class=\"sidebar__icon\"\n          />\n        </div>\n      </div>\n    </nav>\n    <div class=\"sidebar__spacer\"></div>\n    <nav class=\"sidebar__menu sidebar__menu--bottom\">\n      <div\n        v-for=\"item in bottomItems\"\n        :key=\"item.key\"\n        class=\"sidebar__nav-item\"\n        :class=\"{ 'sidebar__nav-item--active': activeKey === item.key }\"\n        @click=\"$emit('select', item.key)\"\n      >\n        <PbIcon\n          v-if=\"item.pebbleName\"\n          :name=\"item.pebbleName\"\n          class=\"sidebar__icon sidebar__icon--pebble\"\n        />\n      </div>\n    </nav>\n  </aside>\n</template>\n\n<script setup lang=\"ts\">\nimport { computed } from 'vue';\nconst props = defineProps<{ items: any[]; activeKey: string }>();\ndefineEmits(['select']);\nconst topItems = computed(() => props.items.slice(0, 5));\nconst bottomItems = computed(() => props.items.slice(5));\n</script>\n\n<style scoped>\n.sidebar {\n  width: 64px; flex: 0 0 64px; align-self: stretch; height: 100vh;\n  border-right: 1px solid var(--color-border-light, #eee);\n  background: var(--color-bg-surface, #f2f2f5); display: flex; flex-direction: column;\n}\n.sidebar__menu { padding: 12px 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }\n.sidebar__menu--top { padding-top: 40px; }\n.sidebar__spacer { flex: 1; }\n.sidebar__nav-item {\n  width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;\n  border-radius: var(--radius-md, 8px); cursor: pointer; transition: all 0.2s;\n}\n.sidebar__nav-item:hover:not(.sidebar__nav-item--active) { background: var(--color-bg-light, #f5f5f5); }\n.sidebar__nav-item--active { background: var(--color-primary, #fe5d02); }\n.sidebar__nav-item--active .sidebar__icon { color: #ffffff !important; }\n.sidebar__icon { color: var(--color-text-secondary, #595959); }\n.sidebar__icon--pebble { font-size: 22px; }\n</style>",
+        "type": "registry:component"
+      }
+    ]
+  }

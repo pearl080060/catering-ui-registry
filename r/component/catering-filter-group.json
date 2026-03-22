@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "catering-filter-group",
+  "type": "registry:component",
+  "title": "餐饮分段筛选按钮组",
+  "description": "基于 Pebble 组件库封装的业务组件",
+  "dependencies": ["ant-design-vue", "@pebble/ui-pro"],
+  "files": [
+    {
+      "path": "components/FilterButtonGroup.vue",
+      "content": "<template>\n  <div class=\"filter-group\">\n    <PbButtonGroup>\n      <PbButton\n        v-for=\"item in items\"\n        :key=\"item.key\"\n        size=\"small\"\n        :type=\"modelValue === item.key ? 'primary' : 'default'\"\n        @click=\"$emit('update:modelValue', item.key)\"\n      >\n        {{ item.label }}{{ item.count != null ? ` (${item.count})` : '' }}\n      </PbButton>\n    </PbButtonGroup>\n  </div>\n</template>\n\n<script setup lang=\"ts\">\ninterface Props {\n  items: { key: string; label: string; count?: number }[];\n  modelValue: string;\n}\ndefineProps<Props>();\ndefineEmits(['update:modelValue']);\n</script>\n\n<style scoped>\n.filter-group :deep(.pb-button--primary) {\n  background-color: var(--go-color-orange-1) !important;\n  border-color: var(--color-primary) !important;\n  color: var(--color-primary) !important;\n  font-weight: 700 !important;\n}\n</style>",
+      "type": "registry:component"
+    }
+  ]
+}

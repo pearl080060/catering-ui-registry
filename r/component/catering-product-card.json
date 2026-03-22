@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "catering-product-card",
+  "type": "registry:component",
+  "title": "餐饮菜品展示卡片",
+  "dependencies": ["@pebble/ui-pro"],
+  "files": [
+    {
+      "path": "components/ProductCard.vue",
+      "content": "<template>\n  <div class=\"card\" :class=\"{ 'card--soldout': product.soldOut }\" @click=\"!product.soldOut && $emit('add', product)\">\n    <div class=\"card__image\">\n      <img :src=\"productImageUrl\" class=\"card__image-img\" />\n      <div v-if=\"product.soldOut\" class=\"card__soldout\">SOLD OUT</div>\n      <div class=\"card__price\">{{ product.currency }} {{ product.price.toFixed(2) }}</div>\n    </div>\n    <div class=\"card__name\">{{ product.name }}</div>\n  </div>\n</template>\n\n<script setup lang=\"ts\">\nimport { computed } from 'vue';\nconst props = defineProps<{ product: any }>();\nconst fallbackImages = ['https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400'];\nconst productImageUrl = computed(() => fallbackImages[0]);\n</script>\n\n<style scoped>\n.card {\n  border: 1px solid var(--color-border-light);\n  border-radius: var(--radius-md);\n  background: var(--color-bg);\n  overflow: hidden;\n  transition: all 0.2s;\n}\n.card:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }\n.card__name { padding: 8px 10px; font-size: var(--font-size-sm); color: var(--color-text-primary); }\n</style>",
+      "type": "registry:component"
+    }
+  ]
+}
